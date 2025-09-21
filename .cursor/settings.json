@@ -1,0 +1,179 @@
+{
+  // === Editor Behavior ===
+  "editor.formatOnSave": true,
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.codeActionsOnSave": { "source.fixAll.eslint": true },
+  "editor.inlineSuggest.enabled": true,
+  "editor.quickSuggestions": { "comments": true, "strings": true, "other": true },
+  "editor.minimap.enabled": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.bracketPairColorization.enabled": true,
+  "editor.guides.bracketPairs": true,
+  "editor.wordWrap": "on",
+  "editor.stickyScroll.enabled": true,
+  "editor.smoothScrolling": true,
+  "editor.cursorBlinking": "smooth",
+  "editor.cursorStyle": "line-thin",
+
+  // === Cursor AI Settings — All Features ON ===
+  "chat.defaultModel": "auto",
+  "chat.preferredModels": ["auto"],
+  "chat.autoSuggestEdits": true,
+  "chat.inlineCompletion.enabled": true,
+  "chat.inlineCompletion.model": "auto",
+  "chat.modelFallback": true,
+  "chat.showTooltips": true,
+  "chat.maxContextFiles": 50,
+  "chat.experimentalFeatures.enabled": true,
+  "chat.explainCode.enabled": true,
+  "chat.refactorCode.enabled": true,
+  "chat.generateTests.enabled": true,
+  "chat.contextualChat.enabled": true,
+  "chat.prioritizeProjectDocs": true,
+
+  // === File Management ===
+  "files.autoSave": "afterDelay",
+  "files.autoSaveDelay": 500,
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "files.exclude": {
+    "**/.git": true, "**/node_modules": true, "**/dist": true, "**/build": true,
+    "**/.next": true, "**/.turbo": true, "**/.DS_Store": true
+  },
+  "files.associations": {
+    "*.cjs": "javascript", "*.mjs": "javascript",
+    "*.cy.js": "javascript", "*.cy.ts": "typescript",
+    "*.jsx": "javascriptreact", "*.tsx": "typescriptreact"
+  },
+
+  // === Git Settings ===
+  "git.enableSmartCommit": true,
+  "git.autofetch": true,
+  "git.confirmSync": false,
+  "git.openAfterClone": "always",
+  "git.decorations.enabled": true,
+  "git.pruneOnFetch": true,
+  "git.branchProtection": ["main", "master", "develop", "release/*"],
+  "git.pullMode": "rebase",
+  "git.enableCommitSigning": false,
+  "git.mergeEditor": true,
+  "git.confirmEmptyCommits": false,
+  "git.closeDiffOnOperation": true,
+  "git.confirmForcePush": true,
+
+  // === Terminal + Output ===
+  "terminal.integrated.defaultProfile.windows": "Command Prompt",
+  "terminal.integrated.defaultProfile.osx": "zsh",
+  "terminal.integrated.fontSize": 14,
+  "terminal.integrated.scrollback": 20000,
+  "terminal.integrated.profiles": {
+    "Git Bash (Windows)": { "path": "C:\\\\Program Files\\\\Git\\\\bin\\\\bash.exe" },
+    "Git Bash (macOS)": { "path": "bash" },
+    "PowerShell": { "path": "C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe" }
+  },
+  "output.layout": "vertical",
+
+  // === Test Explorer (Cypress) ===
+  "cypressTestExplorer.enable": true,
+  "cypressTestExplorer.autoReveal": true,
+  "cypressTestExplorer.testFilePattern": "**/*.{spec,test,cy}.{js,ts}",
+  "cypressTestExplorer.showTestCount": true,
+  "cypressTestExplorer.runOnlyChangedTests": true,
+  "cypressTestExplorer.showCommandLog": true,
+  "cypressTestExplorer.envFile": ".env.test",
+  "cypressTestExplorer.groupByDirectory": true,
+
+  // === ESLint + Prettier ===
+  "eslint.validate": ["javascript", "typescript", "javascriptreact", "typescriptreact"],
+  "eslint.alwaysShowStatus": true,
+  "eslint.workingDirectories": [{ "mode": "auto" }],
+  "eslint.codeActionsOnSave.mode": "all",
+  "eslint.lintTask.enable": true,
+  "prettier.requireConfig": true,
+
+  // === Import & Path Assistance ===
+  "path-intellisense.autoSlashAfterDirectory": true,
+  "path-intellisense.extensionOnImport": true,
+  "typescript.preferences.importModuleSpecifier": "relative",
+  "javascript.preferences.importModuleSpecifier": "relative",
+  "javascript.suggest.autoImports": true,
+  "typescript.suggest.autoImports": true,
+
+  // === JavaScript / Node.js DX ===
+  "javascript.updateImportsOnFileMove.enabled": "always",
+  "npm.enableScriptExplorer": true,
+  "debug.node.autoAttach": "on",
+
+  // === UI / UX Improvements ===
+  "breadcrumbs.enabled": true,
+  "outline.icons": true,
+  "outline.showVariables": true,
+  "explorer.confirmDelete": false,
+  "explorer.confirmDragAndDrop": false,
+  "explorer.autoReveal": true,
+  "explorer.compactFolders": false,
+  "workbench.statusBar.visible": true,
+  "workbench.startupEditor": "none",
+  "workbench.colorTheme": "Default Dark Modern",
+  "window.zoomLevel": 0,
+
+  // === Background Agents (Optional) ===
+  "backgroundAgents.showIcon": true,
+
+  // === Spell Checker ===
+  "cSpell.enabled": true,
+  "cSpell.language": "en",
+
+  // === TS Server (helps JS intellisense) ===
+  "typescript.tsserver.experimental.enableProjectDiagnostics": true,
+  "typescript.tsserver.maxTsServerMemory": 4096,
+
+  // === Search Optimization ===
+  "search.exclude": {
+    "**/node_modules": true, "**/dist": true, "**/build": true,
+    "**/.turbo": true, "**/.next": true, "**/.cache": true
+  },
+  "search.useIgnoreFiles": true,
+
+  // ===================================================================
+  //                                ROLES
+  // ===================================================================
+  "roles": {
+    "user": [
+      {
+        "title": "Cypress — Universal Structure (POM + Commands + Functions)",
+        "rule": [
+          "Always prepend at top of every Cypress file:",
+          "  /// <reference types=\\\"cypress\\\" />",
+          "  // @ts-nocheck",
+          "Use Page Objects (POMs) for UI-only: selectors + small interactions (≤10 lines per method).",
+          "Do NOT put assertions, network, or business logic inside POMs.",
+          "Specs own assertions. Business/data setup lives in src/test-actions/** or API helpers.",
+          "Prefer data-testid selectors. Add them to app code if missing.",
+          "OK to use Cypress Custom Commands for stateless flows (e.g., cy.login) and plain JS functions for helpers.",
+          "Default folder structure for ANY project:",
+          "  cypress/e2e/**        → test specs",
+          "  cypress/pages/**      → POMs",
+          "  cypress/support/**    → commands + global hooks",
+          "  cypress/fixtures/**   → test data",
+          "  src/test-actions/**   → state/bootstrap/business logic (if needed)",
+          "Network: use cy.intercept + wait('@alias'); never use arbitrary cy.wait(ms).",
+          "Keep POMs composable (HomePage uses Header + SignInPage, etc.)."
+        ]
+      }
+    ],
+    "project": [
+      {
+        "title": "[PROJECT] — Enforce Cypress Universal Structure",
+        "rule": [
+          "Require the two headers at the top of all Cypress files.",
+          "Enforce POM-only UI interactions; keep assertions in specs.",
+          "Require data-testid attributes for critical controls.",
+          "Adopt the provided generic cypress.config.js (baseUrl via env).",
+          "NPM scripts: cy:open, cy:run, cy:run:ci required."
+        ]
+      }
+    ]
+  }
+}
